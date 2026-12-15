@@ -1,0 +1,32 @@
+:root { color-scheme: dark; font: 16px/1.6 system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif; color: #f7fafc; background: #102338; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); }
+main { width: min(100%, 560px); margin: 0 auto; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 16px; }
+h1 { font-size: clamp(1.14rem, 5vw, 1.42rem); margin: 0; line-height: 1.35; }
+button, input { font: inherit; color: inherit; border-radius: 10px; padding: 12px; width: 100%; min-height: 46px; margin-top: 10px; }
+button { border: none; background: #80ead7; color:#092738; font-weight: 700; cursor:pointer; touch-action: manipulation; }
+button.secondary, header button { color: #f7fafc; background: #213b51; border: 1px solid #577388; }
+header button { width: auto; padding: 6px 16px; margin-top:0; white-space:nowrap; }
+button:active { filter: brightness(.88); }
+button:focus-visible, input:focus { outline: 3px solid #8cc8ff; outline-offset: 3px; }
+#screen { position:relative; aspect-ratio: 4/3; background: #061320; border-radius:18px; overflow:hidden; isolation:isolate; }
+#live, #live video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+#live canvas { display:none; }
+.guide { position:absolute; inset: 28% 5%; border: 2px solid #8affeb; border-radius:12px; box-shadow:0 0 0 100vmax #00101d75; pointer-events:none; }
+.guide span { position:absolute; top:50%; left:4%; right:4%; height:1px; background:#7fffe2b8; }
+#status { font-weight:700; margin:20px 0 6px; overflow-wrap:anywhere; }
+#status[data-state="error"] {color:#ffd3ae; }
+#guide, #info { color:#bed1e2; font-size:.92rem; }
+#guide {margin:0 0 12px;}
+input { background:#fff; color:#102338; font:600 19px/1.2 ui-monospace,monospace; border:0; text-align:center; }
+#info {margin-top:24px; border-top:1px solid #335068; padding:14px 0;}
+summary { cursor:pointer; min-height:34px; }
+pre { font-size:.84rem; white-space:pre-wrap; overflow-wrap:anywhere; }
+@media (orientation:landscape) and (max-height:550px) {
+  main {max-width: 730px;}
+  #screen { max-height: 53vh; aspect-ratio: 2.6/1; margin:auto; }
+  header { margin-bottom: 8px; }
+  #status { margin-top: 10px; }
+}

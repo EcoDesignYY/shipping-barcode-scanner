@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#102338">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js; style-src 'self'; media-src 'self' blob:; img-src 'self' data:; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>送り状の読み取り</title>
+  <link rel="stylesheet" href="screen.css">
+  <script src="scanner.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><h1>送り状の読み取り</h1><button type="button" id="cancel">戻る</button></header>
+    <section id="screen" aria-label="カメラのプレビュー">
+      <div id="live"></div>
+      <div class="guide" aria-hidden="true"><span></span></div>
+    </section>
+    <p role="status" aria-live="polite" id="status">読み取り画面を準備しています…</p>
+    <p id="guide">枠内にバーコードを1つだけ水平に合わせてください。読み取ると出荷画面に戻ります。</p>
+    <section id="fallback" hidden>
+      <label for="number">読み取った送り状番号</label>
+      <input type="text" id="number" readonly spellcheck="false" autocomplete="off">
+      <button type="button" id="copy" class="secondary">番号をコピー</button>
+      <button type="button" id="again">出荷画面にもう一度返す</button>
+    </section>
+    <button type="button" id="retry" hidden>カメラを再試行</button>
+    <button type="button" id="light" class="secondary" hidden>軽量設定で起動</button>
+    <button type="button" id="back" hidden>出荷画面に戻る</button>
+    <details id="info">
+      <summary>接続・カメラの診断</summary>
+      <pre id="report"></pre>
+      <button id="probe" type="button" class="secondary" hidden>カメラ接続テスト</button>
+    </details>
+    <noscript>JavaScriptを有効にして出荷画面から開いてください。</noscript>
+  </main>
+</body>
+</html>
